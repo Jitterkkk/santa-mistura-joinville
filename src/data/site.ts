@@ -1,9 +1,19 @@
 // TODO: confirmar o número real do WhatsApp do Santa Mistura antes de publicar em produção.
 export const WHATSAPP_NUMBER = "5547XXXXXXXXX";
 
-// TODO: confirmar o domínio de produção antes de publicar (usado em metadataBase,
-// sitemap.xml, robots.txt e no JSON-LD).
-export const SITE_URL = "https://santamisturajoinville.com.br";
+// Base de metadataBase, sitemap.xml, robots.txt e JSON-LD (só lado servidor).
+// Na Vercel usa o domínio de produção do projeto (VERCEL_PROJECT_PRODUCTION_URL,
+// injetada no build) pra OG image e links canônicos funcionarem no *.vercel.app;
+// NEXT_PUBLIC_SITE_URL sobrescreve se um domínio próprio for configurado.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://santamisturajoinville.com.br");
+
+// Versão de portfólio: fora dos buscadores pra não ser confundida com o site
+// oficial do restaurante. Se virar o site real, NEXT_PUBLIC_ALLOW_INDEXING=true.
+export const ALLOW_INDEXING = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 const WHATSAPP_MESSAGE = "Olá! Gostaria de reservar uma mesa no Santa Mistura.";
 

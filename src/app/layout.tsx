@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
-import { site, SITE_URL } from "@/data/site";
+import { ALLOW_INDEXING, site, SITE_URL } from "@/data/site";
 import { restaurantJsonLd } from "@/data/jsonld";
 import "./globals.css";
 
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "almoço executivo Joinville",
   ],
   authors: [{ name: site.name }],
+  robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
