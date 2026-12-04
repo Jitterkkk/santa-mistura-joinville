@@ -22,10 +22,13 @@ export function DottedRow({
   nameClassName?: string;
 }) {
   return (
-    <div className={cn("group flex items-baseline gap-2.5", className)}>
+    // Nomes longos ("Polvo Grelhado com Risoto de…") quebram linha em vez de
+    // empurrar o preço pra fora da tela no mobile; pontilhado e preço alinham
+    // com a última linha do nome, como num cardápio impresso.
+    <div className={cn("group flex items-baseline-last gap-2.5", className)}>
       <span
         className={cn(
-          "shrink-0 font-sans text-[0.92em] font-semibold tracking-wide uppercase",
+          "min-w-0 font-sans text-[0.92em] font-semibold tracking-wide uppercase",
           light ? "text-paper" : "text-ink",
           nameClassName
         )}

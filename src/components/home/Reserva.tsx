@@ -35,7 +35,7 @@ export function Reserva() {
 
       const titleEl = sectionRef.current?.querySelector<HTMLElement>("[data-reveal='title']");
       if (titleEl) {
-        const split = new SplitText(titleEl, { type: "lines", linesClass: "overflow-hidden" });
+        const split = new SplitText(titleEl, { type: "lines" });
         gsap.from(split.lines, {
           yPercent: 110,
           opacity: 0,
@@ -115,9 +115,12 @@ export function Reserva() {
               className="group flex items-center gap-4 border border-ink/10 p-4 transition-colors hover:border-principal"
             >
               <PinIcon className="h-6 w-6 shrink-0 text-principal" />
-              <span className="flex-1 text-sm text-ink">{site.endereco}</span>
-              <span className="shrink-0 text-sm font-semibold text-principal-deep">
-                Abrir no Google Maps →
+              {/* No mobile o CTA desce pra baixo do endereço — lado a lado ele espremia o endereço em 4 linhas. */}
+              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                <span className="flex-1 text-sm text-ink">{site.endereco}</span>
+                <span className="shrink-0 text-sm font-semibold text-principal-deep">
+                  Abrir no Google Maps →
+                </span>
               </span>
             </a>
           </div>

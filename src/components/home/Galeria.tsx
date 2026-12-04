@@ -53,7 +53,7 @@ export function Galeria() {
 
       const titleEl = sectionRef.current?.querySelector<HTMLElement>("[data-reveal='title']");
       if (titleEl) {
-        const split = new SplitText(titleEl, { type: "lines", linesClass: "overflow-hidden" });
+        const split = new SplitText(titleEl, { type: "lines" });
         gsap.from(split.lines, {
           yPercent: 110,
           opacity: 0,
